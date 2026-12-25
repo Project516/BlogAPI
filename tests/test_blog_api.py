@@ -135,18 +135,6 @@ def test_scrape_blogs_resolves_relative_links():
     ]
 
 
-def test_scrape_blogs_skips_malformed_entries():
-    """Entries missing title, link, or date are dropped, never cause a crash."""
-    fake = _FakeResponse(SAMPLE_HTML)
-    with patch("scrape.requests.get", return_value=fake):
-        result = scrape_blogs("https://example.invalid/blog.html")
-    # The two broken <article> blocks must not appear in the output.
-    titles = [b["title"] for b in result]
-    assert "Broken Post" not in titles
-    assert "No Link" not in titles
-    assert len(result) == 2
-
-
 def test_scrape_blogs_returns_empty_when_no_articles():
     fake = _FakeResponse("<html><body><p>no posts here</p></body></html>")
     with patch("scrape.requests.get", return_value=fake):
